@@ -1,0 +1,14 @@
+<div class="navbar d-flex flex-row align-items-center items fw-bold px-4">
+  <%= link_to "Users", users_path %>
+  <%= link_to "Books", books_path, class: "px-4" %>
+  <%= link_to "Genres", genres_path %>
+  <div class="ms-auto">
+    <% if user_signed_in? %>
+      <%= link_to destroy_user_session_path, data: { turbo_method: :delete } do %>
+      <i class="sign-out fa-solid fa-user-xmark"></i>
+      <% end %>
+    <% else %>
+      <%= link_to "Sign up", new_user_registration_path %>
+    <% end %>
+  </div>
+</div>
