@@ -75,7 +75,7 @@ gem "pagy", "~> 9.4"
 
 gem "discard", "~> 1.4"
 
-gem "rubocop", "~> 1.82.1"
+gem "rubocop", "~> 1.84.0"
 
 gem "devise"
 
