@@ -67,7 +67,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "cancancan", "= 3.5.0"
+gem "cancancan", "3.6.1"
 
 gem "public_activity", "~> 3.0"
 
