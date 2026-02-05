@@ -1,0 +1,5 @@
+<h1 class="my-4">Activity Log</h1>
+  <% @activities.each do |a| %>
+    <%= a.created_at&.strftime('%a %d %B %Y:') %>
+    <%= link_to a.trackable, a.trackable %>
+  <% end %>

@@ -1,0 +1,48 @@
+<% if flash[:notice] %>
+  <div class="text-success">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<%= form_with(model: @book, data: { turbo: false }, local: true, html: { multipart: true }) do |form| %>
+<% if @book.errors.any? %>
+  <div class="error-msg text-danger">
+
+    <p><%= pluralize(@book.errors.count, "error") %> prevented this book from being saved:</p>
+    <ul>
+      <% @book.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+
+    <% if @book.errors[:cover].any? %>
+      <strong>File errors:</strong>
+      <% @book.errors[:cover].each do |msg| %>
+        <p><%= msg %></p>
+      <% end %>
+    <% end %>
+
+  </div>
+<% end %>
+
+<div class="book-form">
+
+  <div class="mb-3">
+    <%= form.label :name, "Title of Book", style: "display: block" %>
+    <%= form.text_field :name, placeholder: "Nine Coaches Waiting", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :short_description, style: "display: block" %>
+    <%= form.text_field :short_description, placeholder: "A book about coaches", class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.file_field :cover, accept: "image/png,image/jpeg", class: "form-control" %>
+  </div>
+
+  <div class="text-end">
+    <%= form.submit "Submit", class: "submit-btn" %>
+  </div>
+  <% end %>
+</div>

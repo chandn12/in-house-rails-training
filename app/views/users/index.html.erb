@@ -1,8 +1,8 @@
-<h1>Users</h1>
-
-<%= link_to home_index_path, class: "text-decoration-none" do %>
+<%= link_to home_index_path, class: "text-decoration-none fs-4" do %>
   <i class="fa-solid fa-house"></i>
 <% end %>
+
+<h1 class="mt-4">Users</h1>
 
 <table class="table table-sm table-striped ml-4">
   <thead class="thead-dark border-0">
@@ -17,7 +17,7 @@
       <tr>
         <td><%= user.first_name %> <%= user.last_name %></td>
         <td><%= user.email %></td>
-        <td><%= user.date_of_birth %></td>
+        <td><%= user.date_of_birth&.strftime('%d-%m-%Y') %></td>
       </tr>
     <% end %>
   </tbody>

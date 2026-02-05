@@ -1,5 +1,13 @@
 require 'faker'
 
+## Create 10 Genres
+10.times.map do
+  Genre.create!(
+    name: Faker::Book.unique.genre,
+  )
+end
+genres = Genre.all
+
 # Create Users
 20.times do
   user = User.create!(
@@ -15,11 +23,6 @@ require 'faker'
     short_description: Faker::Lorem.paragraph(sentence_count: 2),
     user: user
   )
-end
 
-# Create 10 Genres
-10.times do
-  genre = Genre.create!(
-    name: Faker::Book.unique.genre,
-  )
+  book.genres << genres.sample(rand(1..3))
 end
