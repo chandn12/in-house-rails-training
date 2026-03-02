@@ -7,4 +7,10 @@ class User < ApplicationRecord
   has_many :books
 
   include Discard::Model
+  include PublicActivity::Model
+  tracked only: [ :create, :destroy ], owner: :itself
+
+  def admin?
+    admin
+  end
 end

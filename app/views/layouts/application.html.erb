@@ -26,8 +26,12 @@
   <body>
     <%= render "layouts/navbar" %>
 
-    <div class="p-5 mx-5">
-      <%= yield %>
-    </div>
+    <% if flash[:notice] %>
+      <div class="text-success m-2">
+        <%= flash[:notice] %>
+      </div>
+    <% end %>
+
+    <%= yield %>
   </body>
 </html>

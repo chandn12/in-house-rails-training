@@ -1,0 +1,32 @@
+<div class="p-5">
+  <%= link_to books_path, class: "text-decoration-none fs-4 main-item" do %>
+    <i class="fa-solid fa-solid fa-circle-left"></i>
+  <% end %>
+
+  <h1 class="mt-4">Book Details</h1>
+
+  <% if @book.cover.attached? %>
+    <%= image_tag url_for(@book.cover), alt: "Book cover", class: "book-cover" %>
+  <% end %>
+
+  <table class="table table-sm table-striped ml-4 my-4">
+    <thead class="thead-dark border-0">
+      <tr>
+        <th>Book Title</th>
+        <th>Description</th>
+        <th>Genre</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><%= @book.name %></td>
+        <td><%= @book.short_description %></td>
+        <td><%= @book.genres.map(&:name).join(", ") %></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h6><strong>User:</strong> <%= @book.user.first_name %> <%= @book.user.last_name %></h6>
+  <h6><strong>Email:</strong> <%= @book.user.email %></h6>
+  <h6><strong>Created At:</strong> <%= @book.created_at&.strftime('%A %d %B %Y') %></h6>
+</div>

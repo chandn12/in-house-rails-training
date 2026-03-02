@@ -1,3 +1,11 @@
+.hero-image {
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  height:100vh;
+  width:100%;
+}
+
 .navbar {
   height:50px;
   width: 100%;
@@ -7,22 +15,66 @@
 .items a {
   text-decoration: none;
   color: #3740be;
-  font-size:18px;
+  font-size:20px;
 }
 
-.sign-out {
+.sign-out, .main-item, .manage-item {
   color: #3740be;
 }
 
-.submit-btn {
-  background-color: #3740be;
-  color: #ffffff;
-  padding: 3px 12px;
-  border: none;
-  border-radius: 2px;
+.manage-item-destroy {
+  color: #707070;
+}
+
+.manage-item-undiscard {
+  color: #1a9c41;
+}
+
+.manage-item-undiscard:hover {
+  color: #1a9c41b2;
+}
+
+.manage-item-destroy:hover {
+  color: #707070b9;
+}
+
+.manage-item {
+  font-size: 18px;
+}
+
+.manage-item:hover {
+  color: #3740bebd;
+}
+
+.manage-item:hover {
+  color: #3740bebd;
 }
 
 .book-cover {
   width: 135px;
   height: 170px;
+}
+
+/* form */
+
+label {
+  font-weight: bold;
+}
+
+.form-control {
+  font-weight: 50;
+}
+
+.form-checkbox {
+  label {
+    font-weight: 400;
+  }  
+}
+
+.submit-btn {
+  background-color: #3740be;
+  color: #ffffff;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 2px;
 }
