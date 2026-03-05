@@ -71,7 +71,7 @@ gem "cancancan", "= 3.5.0"
 
 gem "public_activity", "~> 3.0"
 
-gem "pagy", "~> 9.4"
+gem "pagy", "~> 43.3"
 
 gem "discard", "~> 1.4"
 
